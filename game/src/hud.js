@@ -9,11 +9,11 @@
 import { COUNTS } from './data.js';
 import { clamp, verdict } from './flight.js';
 
-const INK = '#e8eefc', DIM = '#93a5cc', AMBER = '#ffb04d', TEAL = '#3fd9c0', RED = '#ff5d5d';
-// Deep indigo furniture: dark enough to read as night instruments against
-// the eclipse scene, light enough that the whole frame stays in the
-// brightness register of strong entries instead of sinking to black.
-const PANEL = 'rgba(29,43,92,0.96)', EDGE = 'rgba(90,140,220,0.55)';
+const INK = '#f4f7ff', DIM = '#b9c8ea', AMBER = '#ffc266', TEAL = '#4fe8cf', RED = '#ff7070';
+// Lifted indigo furniture (v2 readability pass): the first judged round
+// read too dark at contact-sheet size, so panels, ink and edges all move
+// one register brighter while staying unmistakably night instruments.
+const PANEL = 'rgba(44,62,124,0.97)', EDGE = 'rgba(130,175,245,0.75)';
 
 function panel(ctx, x, y, w, h) {
   ctx.fillStyle = PANEL; ctx.fillRect(x, y, w, h);

@@ -28,11 +28,13 @@ export function drawWorld(ctx, s, assets, t) {
   const par = -s.x * 26 - s.roll * 14;
   if (assets.eclipse) ctx.drawImage(assets.eclipse, vx - 40 + par, vy - 30, vw + 80, vh + 90);
   else { ctx.fillStyle = '#101a38'; ctx.fillRect(vx, vy, vw, vh); }
-  // twilight grade so the scene sits in the same dark register as the HUD
+  // v2 readability lift: a warm dawn wash over the painted backdrop so
+  // terrain, shadow edge and glider separate at contact-sheet size
+  // instead of sinking into one dark mass.
   const grade = ctx.createLinearGradient(0, vy, 0, vy + vh);
-  grade.addColorStop(0, 'rgba(8,12,34,0.06)');
-  grade.addColorStop(0.62, 'rgba(8,12,34,0.05)');
-  grade.addColorStop(1, 'rgba(5,8,24,0.20)');
+  grade.addColorStop(0, 'rgba(255,190,110,0.10)');
+  grade.addColorStop(0.55, 'rgba(140,170,255,0.08)');
+  grade.addColorStop(1, 'rgba(255,170,90,0.13)');
   ctx.fillStyle = grade; ctx.fillRect(vx, vy, vw, vh);
 
   // stars that only show inside totality
@@ -47,7 +49,7 @@ export function drawWorld(ctx, s, assets, t) {
 
   // perspective salt-flat ground: converging lines + scrolling cross-lines
   // whose speed is the ground speed, so W is felt immediately.
-  ctx.strokeStyle = 'rgba(150,190,230,0.20)'; ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(175,210,245,0.34)'; ctx.lineWidth = 2;
   for (let i = -8; i <= 8; i++) {
     ctx.beginPath();
     ctx.moveTo(cx + i * 26, horizon + 26);
@@ -57,7 +59,7 @@ export function drawWorld(ctx, s, assets, t) {
   const scroll = (s.distM % 120) / 120;
   for (let i = 0; i < 9; i++) {
     const f = (i + scroll) / 9, y = horizon + 26 + f * f * (vh - horizon);
-    ctx.strokeStyle = `rgba(150,190,230,${0.05 + f * 0.22})`;
+    ctx.strokeStyle = `rgba(175,210,245,${0.10 + f * 0.30})`;
     ctx.beginPath(); ctx.moveTo(vx, y); ctx.lineTo(vx + vw, y); ctx.stroke();
   }
   // salt polygons drifting past close to the ground
@@ -73,8 +75,8 @@ export function drawWorld(ctx, s, assets, t) {
   // so "am I in the shadow?" is answered by the scene, not only the meter.
   const edgeX = cx + (s.shadowEdge - s.x) * 300;
   const shadowGrad = ctx.createLinearGradient(edgeX - 260, 0, edgeX + 30, 0);
-  shadowGrad.addColorStop(0, 'rgba(4,6,26,0.27)');
-  shadowGrad.addColorStop(1, 'rgba(4,6,26,0.16)');
+  shadowGrad.addColorStop(0, 'rgba(10,14,44,0.20)');
+  shadowGrad.addColorStop(1, 'rgba(10,14,44,0.10)');
   ctx.fillStyle = shadowGrad;
   ctx.beginPath();
   ctx.moveTo(vx, vy); ctx.lineTo(edgeX - 90, vy); ctx.lineTo(edgeX + 130, vy + vh);
@@ -84,7 +86,7 @@ export function drawWorld(ctx, s, assets, t) {
   ctx.beginPath(); ctx.moveTo(edgeX - 90, vy); ctx.lineTo(edgeX + 130, vy + vh); ctx.stroke();
   ctx.shadowBlur = 0;
   // sunlit side warmth
-  ctx.fillStyle = 'rgba(255,170,70,0.13)';
+  ctx.fillStyle = 'rgba(255,175,80,0.20)';
   ctx.fillRect(Math.max(vx, edgeX - 60), vy, vw, vh);
 
   // thermal columns: shimmering pillars of rising air
@@ -162,7 +164,7 @@ export function drawWorld(ctx, s, assets, t) {
 
   // the glider: half the frame wide, banking, never under text
   const shake = s.stall ? Math.sin(t * 47) * 4 : 0;
-  const planeW = 640, planeH = planeW * 0.285;
+  const planeW = 692, planeH = planeW * 0.285;
   const px = cx, py = 452 - s.pitch * 26 + shake + Math.sin(t * 1.6) * 3;
   ctx.fillStyle = 'rgba(0,0,10,0.35)';
   ctx.beginPath(); ctx.ellipse(px, 586, 210, 16, 0, 0, Math.PI * 2); ctx.fill();
