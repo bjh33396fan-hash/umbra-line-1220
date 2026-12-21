@@ -13,7 +13,7 @@ const INK = '#f4f7ff', DIM = '#b9c8ea', AMBER = '#ffc266', TEAL = '#4fe8cf', RED
 // Lifted indigo furniture (v2 readability pass): the first judged round
 // read too dark at contact-sheet size, so panels, ink and edges all move
 // one register brighter while staying unmistakably night instruments.
-const PANEL = 'rgba(44,62,124,0.97)', EDGE = 'rgba(130,175,245,0.75)';
+const PANEL = 'rgba(52,72,140,0.97)', EDGE = 'rgba(145,190,255,0.85)';
 
 function panel(ctx, x, y, w, h) {
   ctx.fillStyle = PANEL; ctx.fillRect(x, y, w, h);
@@ -39,9 +39,9 @@ export function drawHud(ctx, s, assets, ui) {
   const sortie = s.sortie;
   // ---- top bar: title, totality clock, score
   panel(ctx, 0, 0, 1280, 66);
-  ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = '900 30px system-ui';
-  ctx.fillText('UMBRA LINE', 18, 42);
-  ctx.fillStyle = AMBER; ctx.font = '700 15px system-ui';
+  ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = '900 35px system-ui';
+  ctx.fillText('UMBRA LINE', 18, 44);
+  ctx.fillStyle = AMBER; ctx.font = '800 17px system-ui';
   ctx.fillText(`${COUNTS.sorties} sorties · ${COUNTS.gates} corona gates · ${COUNTS.thermals} thermals · ${COUNTS.strips} strips`, 18, 61);
   ctx.textAlign = 'center';
   const remain = Math.max(0, sortie.parSec - s.time);
@@ -117,20 +117,20 @@ export function drawHud(ctx, s, assets, ui) {
 
   // the choice card — the game's dilemma, always readable
   const cy = 336;
-  ctx.fillStyle = s.choice ? 'rgba(58,38,8,0.96)' : 'rgba(38,54,110,0.96)';
+  ctx.fillStyle = s.choice ? 'rgba(84,54,10,0.97)' : 'rgba(48,66,128,0.97)';
   ctx.fillRect(rx - 4, cy, rw + 8, 196);
-  ctx.strokeStyle = s.choice ? AMBER : EDGE; ctx.lineWidth = s.choice ? 3 : 1.5;
+  ctx.strokeStyle = s.choice ? AMBER : EDGE; ctx.lineWidth = s.choice ? 4 : 2;
   ctx.strokeRect(rx - 3.5, cy + 0.5, rw + 7, 195);
-  ctx.fillStyle = AMBER; ctx.font = '900 18px system-ui';
-  ctx.fillText(s.choice ? 'SHADOW OR SUN?' : 'NEXT DECISION', rx + 6, cy + 30);
-  ctx.fillStyle = INK; ctx.font = '800 16px system-ui';
-  ctx.fillText('1  RIDE THE SHADOW', rx + 6, cy + 62);
-  ctx.fillStyle = DIM; ctx.font = '600 14px system-ui';
-  wrap(ctx, 'cold, dark, the corona shot +500', rx + 6, cy + 84, rw - 8, 18);
-  ctx.fillStyle = INK; ctx.font = '800 16px system-ui';
-  ctx.fillText('2  CHASE THE SUN', rx + 6, cy + 128);
-  ctx.fillStyle = DIM; ctx.font = '600 14px system-ui';
-  wrap(ctx, 'charge fast +14, lose the eclipse', rx + 6, cy + 150, rw - 8, 18);
+  ctx.fillStyle = AMBER; ctx.font = '900 22px system-ui';
+  ctx.fillText(s.choice ? 'SHADOW OR SUN?' : 'NEXT DECISION', rx + 6, cy + 32);
+  ctx.fillStyle = INK; ctx.font = '900 19px system-ui';
+  ctx.fillText('1  RIDE THE SHADOW', rx + 6, cy + 64);
+  ctx.fillStyle = DIM; ctx.font = '700 15px system-ui';
+  wrap(ctx, 'cold, dark, the corona shot +500', rx + 6, cy + 87, rw - 8, 19);
+  ctx.fillStyle = INK; ctx.font = '900 19px system-ui';
+  ctx.fillText('2  CHASE THE SUN', rx + 6, cy + 130);
+  ctx.fillStyle = DIM; ctx.font = '700 15px system-ui';
+  wrap(ctx, 'charge fast +14, lose the eclipse', rx + 6, cy + 153, rw - 8, 19);
   if (s.choice) {
     ctx.fillStyle = RED; ctx.font = '900 16px system-ui';
     ctx.fillText(`decide in ${Math.max(0, Math.ceil(s.choice.until - s.time))}s`, rx + 6, cy + 184);
@@ -151,11 +151,11 @@ export function drawHud(ctx, s, assets, ui) {
   ];
   gauges.forEach(([label, value, unit, color], i) => {
     const gx = 252 + i * 111, gw = 103;
-    ctx.fillStyle = 'rgba(45,63,124,0.95)'; ctx.fillRect(gx, 620, gw, 86);
+    ctx.fillStyle = 'rgba(56,78,148,0.97)'; ctx.fillRect(gx, 620, gw, 86);
     ctx.strokeStyle = EDGE; ctx.strokeRect(gx + 0.5, 620.5, gw - 1, 85);
     ctx.textAlign = 'center';
-    ctx.fillStyle = DIM; ctx.font = '800 13px system-ui'; ctx.fillText(label, gx + gw / 2, 642);
-    ctx.fillStyle = color; ctx.font = '900 30px system-ui'; ctx.fillText(value, gx + gw / 2, 678);
+    ctx.fillStyle = DIM; ctx.font = '800 14px system-ui'; ctx.fillText(label, gx + gw / 2, 643);
+    ctx.fillStyle = color; ctx.font = '900 34px system-ui'; ctx.fillText(value, gx + gw / 2, 680);
     ctx.fillStyle = DIM; ctx.font = '700 12px system-ui'; ctx.fillText(unit, gx + gw / 2, 696);
   });
   ctx.textAlign = 'left'; ctx.fillStyle = AMBER; ctx.font = '900 17px system-ui';
